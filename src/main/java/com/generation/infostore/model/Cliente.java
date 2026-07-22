@@ -5,6 +5,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -25,12 +26,14 @@ public class Cliente {
 	private Long id;
 	
 	@NotBlank(message = "O atributo Nome é obrigatório!")
-	@Size(min = 2, max = 255, message = "O atributo Nome deve entre 2 a 100 caracteres!")
+	@Size(min = 2, max = 100, message = "O atributo Nome deve entre 2 a 100 caracteres!")
+	@Column(length = 100)
 	private String nome;
 	
 	@NotBlank(message = "O atributo Email é obrigatório!")
-	@Size(max = 255, message = "O atributo Email deve no máximo 100 caracteres!")
+	@Size(max = 100, message = "O atributo Email deve no máximo 100 caracteres!")
 	@Email(message = "Deve ser informado um email válido!")
+	@Column(length = 100)
 	private String email;
 	
 	@OneToMany(fetch = FetchType.LAZY, mappedBy = "cliente", cascade = CascadeType.REMOVE)

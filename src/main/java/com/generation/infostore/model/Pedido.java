@@ -7,10 +7,12 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Digits;
@@ -41,7 +43,8 @@ public class Pedido {
 	private String produto;
 	
 	@NotBlank(message = "O atributo descrição é obrigatório!")
-	@Size (min = 2, max = 100, message = "O atributo descricao deve ter de 5 a 500 caracteres.")
+	@Size (min = 5, max = 500, message = "O atributo descricao deve ter de 5 a 500 caracteres.")
+	@Column(length = 500)
 	private String descricao;
 	
 	@NotNull(message = "Atributo valor é obrigatório!")
@@ -52,7 +55,9 @@ public class Pedido {
 	@UpdateTimestamp 
 	private LocalDateTime data;
 	
-	@ManyToOne
+	@NotNull(message = "O atributo cliente é obrigatório!")
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "cliente_id", nullable = false)
 	@JsonIgnoreProperties("pedido")
 	private Cliente cliente;
 	

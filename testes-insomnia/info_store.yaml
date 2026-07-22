@@ -1,0 +1,304 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Info Store
+meta:
+  id: wrk_ed1ad868c1cc451f8ae3087147d1623c
+  created: 1784579547031
+  modified: 1784579547031
+  description: ""
+collection:
+  - name: Clientes
+    meta:
+      id: fld_c9eb968e69d14cbc8120616d04176104
+      created: 1784568600000
+      modified: 1784568600000
+      sortKey: -1784579588874
+      description: ""
+    children:
+      - url: http://localhost:8080/clientes/1
+        name: 3. Buscar Cliente por ID
+        meta:
+          id: req_054ee18a7a224de58b56f102631def58
+          created: 1784568600000
+          modified: 1784606551758
+          isPrivate: false
+          description: ""
+          sortKey: -1784579588960
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/clientes
+        name: 2. Listar Todos os Clientes
+        meta:
+          id: req_4a61024a30114c6fb73ecc31a1e91c51
+          created: 1784568600000
+          modified: 1784606544007
+          isPrivate: false
+          description: ""
+          sortKey: -1784579588985
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/clientes
+        name: 5. Atualizar Cliente
+        meta:
+          id: req_52565f883acc4a5f9fc37398299859c0
+          created: 1784568600000
+          modified: 1784606572205
+          isPrivate: false
+          description: ""
+          sortKey: -1784579588947.5
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": 1,
+              "nome": "Maria Silva Santos",
+              "email": "maria.santos@email.com"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/clientes/1
+        name: 6. Deletar Cliente
+        meta:
+          id: req_61ddb075af294336ba51a645cd80e440
+          created: 1784568600000
+          modified: 1784606584078
+          isPrivate: false
+          description: ""
+          sortKey: -1784579588935
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/clientes
+        name: 1. Cadastrar Cliente
+        meta:
+          id: req_ad1bb0b71d234f53a50feaf124045051
+          created: 1784568600000
+          modified: 1784606537023
+          isPrivate: false
+          description: ""
+          sortKey: -1784579589035
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Maria Silva",
+              "email": "maria.silva@email.com"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/clientes/nome/Maria
+        name: 4. Buscar Cliente por Nome
+        meta:
+          id: req_b8a4c44326b14d5c845952d41d1802b8
+          created: 1784568600000
+          modified: 1784606557743
+          isPrivate: false
+          description: ""
+          sortKey: -1784579588953.75
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Pedidos
+    meta:
+      id: fld_732647d726a64ed78b0abdcce19cc17e
+      created: 1784606331851
+      modified: 1784606331851
+      sortKey: -1784606331851
+      description: ""
+    children:
+      - url: http://localhost:8080/pedidos
+        name: 2. Listar Todos os Pedidos
+        meta:
+          id: req_0456db7fb71c41da85dc0847fce75f11
+          created: 1784568600000
+          modified: 1784606457265
+          isPrivate: false
+          description: ""
+          sortKey: -1784606340607
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/pedidos
+        name: 5. Atualizar Pedido
+        meta:
+          id: req_15d00485277945ec837725c7d61deb54
+          created: 1784568600000
+          modified: 1784608076699
+          isPrivate: false
+          description: ""
+          sortKey: -1784606340544.5
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "id": 1,
+              "produto": "Teclado Mecânico RGB Sem Fio",
+              "descricao": "Teclado Gamer Bluetooth Switch Blue",
+              "valor": 420.00,
+              "cliente": {
+                "id": 1
+              }
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/pedidos/1
+        name: 6. Deletar Pedido
+        meta:
+          id: req_4277e641e607456bb7359edecb29f0bb
+          created: 1784568600000
+          modified: 1784606500754
+          isPrivate: false
+          description: ""
+          sortKey: -1784606340538.25
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/pedidos
+        name: 1. Cadastrar Pedido
+        meta:
+          id: req_4a812634d9534917abd434fd607be8b4
+          created: 1784568600000
+          modified: 1784608095312
+          isPrivate: false
+          description: ""
+          sortKey: -1784606340632
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "produto": "Teclado Mecânico RGB",
+              "descricao": "Teclado Gamer Switch Blue N-Key Rollover",
+              "valor": 350.00,
+              "cliente": {
+                "id": 1
+              }
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/pedidos/1
+        name: 3. Buscar Pedido por ID
+        meta:
+          id: req_b86a4663f2e841eebae251e801a895b1
+          created: 1784568600000
+          modified: 1784606473709
+          isPrivate: false
+          description: ""
+          sortKey: -1784606340582
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/pedidos/produto/Teclado
+        name: 4. Buscar Pedido por Nome do Produto
+        meta:
+          id: req_fcddb89b776f4797b242b91ec2d5d4af
+          created: 1784568600000
+          modified: 1784606487914
+          isPrivate: false
+          description: ""
+          sortKey: -1784606340557
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_4e1c52fd83536a83f4dbba9160b0907a215207c9
+    created: 1784579547043
+    modified: 1784579547043
+environments:
+  name: Base Environment
+  meta:
+    id: env_4e1c52fd83536a83f4dbba9160b0907a215207c9
+    created: 1784579547037
+    modified: 1784579547037
+    isPrivate: false
